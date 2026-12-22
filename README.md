@@ -10,6 +10,6 @@ Recepty se ukládají jen v místním úložišti aplikace. Před změnou zaří
 
 ## Grafika
 
-Symbol A2 v `brand/logo.svg` se používá v aplikaci. Složka `design` obsahuje návrhy s názvem značky pro etikety.
+V záhlaví je [rukopisná varianta A](brand/pawlight.svg). Ikona používá samostatný [symbol A2](brand/logo.svg). Složka `design` obsahuje návrhy s názvem značky pro etikety.
 
 ![Návrhy loga PawLight](design/PawLight.png)

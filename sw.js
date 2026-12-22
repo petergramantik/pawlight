@@ -1,6 +1,6 @@
-const version='pawlight-3'
+const version='pawlight-4'
 const root=new URL('./',self.location).href
-const files=['./','index.html','brand/logo.svg','manifest.webmanifest','icon180.png?v=2','icon192.png?v=2','icon512.png?v=2']
+const files=['./','index.html','brand/pawlight.svg','manifest.webmanifest','icon180.png?v=2','icon192.png?v=2','icon512.png?v=2']
 self.addEventListener('install',event=>event.waitUntil(
  caches.open(version).then(cache=>cache.addAll(files))
 ))
