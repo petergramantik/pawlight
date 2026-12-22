@@ -1,4 +1,4 @@
-# PawLight 2.0
+# PawLight 2.1
 
 [Otevřít dílnu](https://pawlight.poisedlyre18.chatgpt.site)
 
@@ -10,7 +10,7 @@
 2. V **Skladu** přidej vlastní materiály s přesným názvem, dokumentací a cenami. Sypké a tekuté materiály se evidují v g s cenou v Kč/kg. Kusové položky mají cenu v Kč/ks. Formy se nespotřebovávají.
 3. V **Receptech** otevři předlohu, zvol **Vytvořit vlastní** a zkontroluj složení, rozměry, dobu zrání a postup. Nový recept lze vytvořit i přes **Vytvořit**.
 4. Výroba ukládá kopii receptu. Před potvrzením spotřeby uprav skutečné navážky. V **Dílně** najdeš časovače, záznamy, cykly hoření a kalendář.
-5. Přes **Zálohy** pravidelně exportuj celou dílnu do Souborů. Obnova celé dílny nahrazuje místní data. Import sdíleného receptu nebo staré zálohy recepty přidá. U shodných názvů materiálů zkontroluj místní parametry. Importuj pouze důvěryhodné soubory.
+5. Přes **Nastavení → Data a zálohování** pravidelně exportuj celou dílnu do Souborů. Obnova celé dílny nahrazuje místní data. Import sdíleného receptu nebo staré zálohy recepty přidá. U shodných názvů materiálů zkontroluj místní parametry. Importuj pouze důvěryhodné soubory.
 
 ## Data
 
@@ -35,3 +35,13 @@ Kapacita vosku se zadává vůči hmotnosti báze. IFRA 12 a limit výrobce vůn
 Spusť `python3 -m http.server 8080` v kořeni projektu a otevři http://localhost:8080. Produkční nasazení vyžaduje HTTPS. Výpočty otestuješ pomocí `node tests/calc.cjs`. Při změnách statických souborů zvyš verzi cache v sw.js. Nasazení Sites probíhá odděleně od GitHubu.
 
 V záhlaví je [rukopisná varianta A](brand/pawlight.svg). Ikona používá samostatný [symbol A2](brand/logo.svg). [Světlá varianta](brand/light.svg) je určená pro zelený panel.
+
+## Svíčkařský rádce
+
+Kniha v záhlaví otevře Rádce nad aktuální stránkou. Prohledej návody i své poznámky bez diakritiky, zvol téma, vosk nebo obtížnost. Z detailu dávky otevři **Něco se nepovedlo?** pro diagnostiku s údaji z deníku. Odpovědi vycházejí z pozorování uživatelky. Samy nemohou potvrdit bezpečnost výrobku.
+
+V aplikaci je 75 návodů, 26 diagnostických karet, česko-anglický slovníček a praktické pomůcky. Po úplném načtení a aktivaci offline režimu fungují i bez připojení. Odkazy na externí podklady vyžadují internet. Oblíbené články, historie, stav přečtení a poznámky jsou součástí úplné místní zálohy dílny.
+
+Texty v handbook.js shrnují veřejné podklady uvedené u jednotlivých článků. U doporučení vždy zkontroluj aktuální technické a bezpečnostní listy pro konkrétní produkty. Každou kombinaci otestuj samostatně.
+
+Spusť `node tests/guide.cjs` pro kontrolu struktury, zdrojů a návazností v Rádci a `node tests/calc.cjs` pro kontrolu výpočtů.

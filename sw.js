@@ -1,9 +1,11 @@
-const version = "pawlight-6";
+const version = "pawlight-7";
 const root = new URL("./", self.location).href;
 const files = [
   "./",
   "index.html",
   "app.js",
+  "guide.js",
+  "handbook.js",
   "core.js",
   "style.css",
   "studio.webp",

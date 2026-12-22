@@ -640,6 +640,253 @@ select {
     padding-inline: 7px;
   }
 }
-.dark .heart{color:#8e421f}
-.dark header img{margin-left:0;width:80px;height:80px}
-header{margin-bottom:12px}
+.dark .heart {
+  color: #8e421f;
+}
+.dark header img {
+  margin-left: 0;
+  width: 80px;
+  height: 80px;
+}
+header {
+  margin-bottom: 12px;
+}
+
+#guide,
+.guideHelp,
+#reader .topic,
+#reader .top,
+#reader .diagnose,
+#reader .reading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#guide {
+  color: var(--ink);
+  font-size: 15px;
+}
+#reader svg,
+#guide svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 22px;
+  flex: none;
+}
+.guideHelp {
+  color: var(--accent);
+  display: inline-flex;
+  font-size: 14px;
+  padding-inline: 5px;
+}
+body.reading-mode {
+  overflow: hidden;
+}
+#reader {
+  width: min(760px, 96vw);
+  height: 94dvh;
+  max-height: 94dvh;
+  max-width: 100%;
+  padding: 0;
+  background: var(--bg);
+  overscroll-behavior: contain;
+}
+#reader .top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  justify-content: space-between;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 6px 12px;
+  gap: 4px;
+}
+#reader .top strong {
+  font:
+    normal 21px Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+#reader .top svg {
+  margin: 0 20px;
+}
+#reader .top button,
+#reader .between button {
+  color: var(--accent);
+  font-size: 14px;
+}
+#reader .kb {
+  padding: clamp(16px, 4vw, 36px);
+  line-height: 1.58;
+}
+#reader .search {
+  position: relative;
+  display: block;
+  margin: 0;
+}
+#reader .search svg {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  color: var(--muted);
+}
+#reader .search input {
+  padding: 0 12px 0 46px;
+  margin: 0;
+  height: 52px;
+  background: var(--paper);
+}
+#reader .pills {
+  padding: 14px 0 19px;
+}
+#reader .diagnose {
+  background: var(--green);
+  color: #fffaf0;
+  width: 100%;
+  padding: 21px;
+  text-align: left;
+  justify-content: space-between;
+  border-radius: 19px;
+  margin-bottom: 12px;
+}
+#reader .diagnose svg {
+  width: 37px;
+  color: var(--gold);
+  stroke-width: 1.25;
+}
+#reader .diagnose b {
+  font-size: 24px;
+}
+#reader .diagnose small {
+  color: var(--gold);
+  margin-top: 7px;
+  font-weight: 500;
+}
+#reader .tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 5px 0 24px;
+}
+#reader .topic {
+  min-height: 75px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  text-align: left;
+  padding: 13px;
+  border-radius: 16px;
+}
+#reader .topic svg {
+  color: var(--accent);
+  width: 25px;
+}
+#reader .reading {
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+  text-align: left;
+  padding: 15px 3px;
+  justify-content: space-between;
+  border-radius: 0;
+  font-size: 16px;
+}
+#reader .reading small {
+  font-weight: 400;
+  margin-top: 5px;
+  font-size: 13px;
+}
+#reader .reading span + span {
+  flex: none;
+  color: var(--accent);
+}
+#reader .jump {
+  display: block;
+  color: var(--accent);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-left: 0;
+}
+#reader h1 {
+  margin: 10px 0;
+  font-size: clamp(30px, 5vw, 41px);
+}
+#reader .tools {
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+#reader .tools button {
+  padding: 9px 12px;
+  font-size: 14px;
+}
+#reader ol {
+  padding-left: 24px;
+}
+#reader li {
+  padding-left: 6px;
+  margin-bottom: 13px;
+}
+#reader li::marker {
+  font-weight: 600;
+  color: var(--accent);
+}
+#reader .diagram {
+  display: block;
+  width: min(100%, 255px);
+  margin: 18px auto 10px;
+  color: var(--accent);
+}
+#reader .diagram circle {
+  fill: currentColor;
+}
+#reader input[type="checkbox"] {
+  width: 21px;
+  vertical-align: middle;
+}
+#reader .row button {
+  padding-inline: 6px;
+}
+@media (max-width: 600px) {
+  #reader {
+    width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  #reader .top {
+    padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
+  }
+  #reader .kb {
+    padding-bottom: calc(30px + env(safe-area-inset-bottom));
+  }
+  #reader .topic {
+    font-size: 14px;
+    gap: 8px;
+    padding: 10px;
+  }
+  #reader .topic svg {
+    width: 21px;
+  }
+  #reader h2 {
+    font-size: 23px;
+  }
+}
+@media (max-width: 365px) {
+  #reader .top strong {
+    font-size: 17px;
+  }
+  #reader .topic {
+    flex-direction: column;
+    align-items: start;
+  }
+  #reader .top button {
+    padding-inline: 4px;
+  }
+}
+
+#reader #matches {
+  margin-top: 0;
+}

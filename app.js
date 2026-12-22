@@ -295,6 +295,7 @@ function go(to, force = false) {
   }
   if ((to === "edit" && !draft) || (to === "detail" && !current))
     to = "library";
+  if (to === "run" && !runId) to = "work";
   if (!Object.hasOwn(views, to)) to = "home";
   dirty = false;
   page = to;
@@ -304,6 +305,7 @@ function go(to, force = false) {
   scrollTo(0, 0);
 }
 window.onpopstate = () => {
+  if (guide.popstate()) return;
   if (D) go(location.hash.slice(1));
 };
 window.onbeforeunload = (e) => {
@@ -434,7 +436,7 @@ function home() {
       "Předlohy jsou inspirace pro vlastní zkoušky. Recepty a fotografie zůstávají v tomto zařízení.",
     ) +
     (!D.lastBackup || Date.now() - D.lastBackup > 30 * 86400000
-      ? btn("Zálohovat dílnu", backups, "danger")
+      ? hint("Doporučujeme uložit zálohu v Nastavení → Data a zálohování.")
       : "")
   );
 }
@@ -594,6 +596,7 @@ function calc() {
           update();
         }),
       ) +
+        help("load", "Výpočet vůně") +
         num("Hotová náplň jednoho kusu (g)", q, "g", update) +
         field(
           "Vůně z hmotnosti vosku (%)",
@@ -655,9 +658,22 @@ function summary(r, p) {
         " ks",
     ) +
     "</div>" +
-    fold("Upravit zásoby a limity", p.a.map(({m}) =>
-      between("<span>"+esc(m.name)+"</span>",btn(fmt(m.qty)+" "+unit(m),()=>matDialog(m),"secondary","Otevřít "+m.name))
-    ).join("")) +
+    fold(
+      "Upravit zásoby a limity",
+      p.a
+        .map(({ m }) =>
+          between(
+            "<span>" + esc(m.name) + "</span>",
+            btn(
+              fmt(m.qty) + " " + unit(m),
+              () => matDialog(m),
+              "secondary",
+              "Otevřít " + m.name,
+            ),
+          ),
+        )
+        .join(""),
+    ) +
     p.errors.map((t) => '<div class="bad">' + esc(t) + "</div>").join("") +
     [...p.warnings]
       .map((t) => '<div class="warn">' + esc(t) + "</div>")
@@ -751,6 +767,7 @@ function detail() {
         : "Inspirace · neotestovaná předloha",
     ) +
     between(h1(r.title), favorite(r)) +
+    help(guideTopic(r), "Postup v Rádci") +
     hint(r.cat + " · " + r.level + " · " + r.mode) +
     "<p>" +
     esc(r.notes) +
@@ -1056,13 +1073,22 @@ function editorPart(p, i) {
         : "") + (a.length > 1 ? remove(a, i) : ""),
     ) +
       field("Název části", p, "name") +
+      (i ? help("layers", "Lití vrstev") : "") +
       row(
         num("Náplň na kus (g)", p, "g", refresh),
         num("Vůně z báze (%)", p, "rate", refresh),
       ) +
       hint("Náplň zahrnuje vůni i přísady. Pro základ bez vůně zadej 0 %.") +
       blend(p.waxes, names("Vosk", "Gel"), "Vosk nebo gel") +
+      help(
+        p.waxes.some((x) => find(x.name)?.kind === "Gel")
+          ? "polarity"
+          : "choose",
+        "Volba báze",
+      ) +
       blend(p.oils, names("Vůně"), "Vůně") +
+      help("load", "Dávkování vůně") +
+      help("mix", "Míchání vůní") +
       '<div class="tools">' +
       btn("Uložit směs vůní", () => {
         if (Math.abs(sum(p.oils, (x) => x.pct) - 100) > 0.0001)
@@ -1147,6 +1173,7 @@ function editor() {
           redraw,
         ) +
         btn("Odhad náplně", () => capacity(r), "danger") +
+        (lit(r) ? help("wick", "Volba knotu") : "") +
         (lit(r)
           ? row(
               sel("Knot", r, "wick", names("Knot"), refresh),
@@ -1177,6 +1204,7 @@ function editor() {
     ) +
     box(
       h2("Hotové ozdoby a obaly") +
+        help("attach", "Připevnění ozdob") +
         hint(
           "Započítají se zvlášť. Stejnou ozdobu už nepřidávej jako vrstvu.",
         ) +
@@ -1230,7 +1258,9 @@ function editor() {
     summary(r, plan(r, D.materials)) +
     "</div>" +
     btn("Uložit recept", saveRecipe, "primary wide") +
-    (editing ? btn("Uložit jako nový", () => saveRecipe(true), "secondary wide") : "") +
+    (editing
+      ? btn("Uložit jako nový", () => saveRecipe(true), "secondary wide")
+      : "") +
     "</div></div>"
   );
 }
@@ -1351,6 +1381,16 @@ function matDialog(orig, created) {
         ? hint(kind)
         : field("Název produktu", m, "name") +
           sel("Druh", m, "kind", kinds, draw)) +
+        help(
+          {
+            Vosk: "choose",
+            Gel: "gel",
+            Vůně: "ifra",
+            Knot: "wick",
+            Barva: "liquid",
+          }[kind] || "store",
+          "Rady k materiálu",
+        ) +
         field("Typ, řada nebo výrobce", m, "type") +
         row(
           num("Zásoba (" + unit(m) + ")", m, "qty"),
@@ -1687,6 +1727,16 @@ function runView() {
   return (
     back("work", "Dílna") +
     h1(r.title) +
+    help("diagnosis", "Něco se nepovedlo?", b) +
+    help(
+      !b.done && !b.index
+        ? "bench"
+        : !b.done && b.index === 1 && lit(r)
+          ? "center"
+          : guideTopic(r),
+      "Postup v Rádci",
+      b,
+    ) +
     hint(
       date(b.time) +
         " · " +
@@ -1795,6 +1845,7 @@ function runView() {
         (lit(r)
           ? box(
               h2("Testy hoření") +
+                help("burn", "Jak testovat", b) +
                 hint(
                   "Testuj pod stálým dohledem na nehořlavé podložce po celou životnost svíčky. Při nestabilitě, přehřátí či vznícení dekorací bezpečně ukonči test. Dodrž pokyny výrobce.",
                 ) +
@@ -2014,45 +2065,11 @@ function tick() {
     }
 }
 setInterval(tick, 1000);
-const issues = [
-  [
-    "Tunelování",
-    "Porovnej průměr nádoby, průběh všech cyklů a řadu knotu. Teprve po vyhodnocení zkus sousední velikost.",
-  ],
-  [
-    "Praskliny a propadliny",
-    "Zkontroluj teplotu lití a nepravidelné chladnutí. U odlitků ověř postup druhého dolití podle výrobce.",
-  ],
-  [
-    "Bílý povlak",
-    "U rostlinných vosků může jít o krystalizaci. Zaznamenej teplotu místnosti a podmínky chladnutí.",
-  ],
-  [
-    "Slabá vůně",
-    "Porovnej dobu zrání, mísení a vhodnost oleje. Nepřekračuj kapacitu vosku ani limit vůně.",
-  ],
-  [
-    "Olej na povrchu",
-    "Nezapaluj. Prověř dávkování a kompatibilitu každé složky.",
-  ],
-  [
-    "Bubliny nebo zákal gelu",
-    "Ověř přítomnost vlhkosti, polaritu a rozpustnost vůně i postup míchání. Při oddělení složek nezapaluj.",
-  ],
-  [
-    "Kouření nebo přehřívání",
-    "Bezpečně ukonči test. Po vychladnutí prověř nádobu, knoty, průvan a přísady.",
-  ],
-  [
-    "Odlepování od skla",
-    "Ověř čistotu a stav skla, teplotu lití a průběh chladnutí. Poškozenou nádobu nepoužívej.",
-  ],
-];
 function work() {
   return (
     h1("Dílna") +
     clocks() +
-    fold("Co se nepovedlo?", issues.map(([t, h]) => fold(t, esc(h))).join("")) +
+    btn("Něco se nepovedlo?", () => guide.open("diagnosis"), "secondary wide") +
     fold(
       "Bezpečnost a zdroje",
       "<p>Pracuj pod dohledem, větrej a materiály drž mimo dosah dětí i zvířat. Vynech hořlavé dekorace. Vznícený vosk nikdy nehas vodou. Ověř kompatibilitu všech složek a dokumentaci pro hotový výrobek.</p>" +
@@ -2330,7 +2347,7 @@ function backups() {
     el.value = "";
   });
   pop(
-    "Zálohy a přenos",
+    "Data a zálohování",
     hint(
       "Recepty, fotky a deník jsou jen v tomto zařízení. Před smazáním dat nebo změnou telefonu stáhni zálohu do Souborů.",
     ) +
@@ -2367,7 +2384,7 @@ const views = {
   run: runView,
   work,
 };
-$("#backup").onclick = () => backups();
+
 $("#settings").onclick = () =>
   pop(
     "Nastavení",
@@ -2380,7 +2397,7 @@ $("#settings").onclick = () =>
       },
       "secondary wide",
     ) +
-      btn("Zálohy a přenos", backups, "secondary wide") +
+      btn("Data a zálohování", backups, "secondary wide") +
       h2("Instalace na iPhone") +
       "<p>V Safari vyber Sdílet → Přidat na plochu. Zapni otevření jako webové aplikace a poprvé ji spusť s připojením. Data ze Safari případně přenes zálohou.</p>" +
       hint(
@@ -2388,7 +2405,7 @@ $("#settings").onclick = () =>
           ? "Offline režim aktivní"
           : "Offline režim zatím nepotvrzen",
       ) +
-      hint("PawLight 2.0 · Ilustrace předloh vytvořené pomocí AI."),
+      hint("PawLight 2.1 · Ilustrace předloh vytvořené pomocí AI."),
   );
 if ("serviceWorker" in navigator)
   navigator.serviceWorker
