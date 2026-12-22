@@ -1,4 +1,4 @@
-# PawLight 2.1
+# PawLight 2.2
 
 [Otevřít dílnu](https://pawlight.poisedlyre18.chatgpt.site)
 
@@ -45,3 +45,11 @@ V aplikaci je 75 návodů, 26 diagnostických karet, česko-anglický slovníče
 Texty v handbook.js shrnují veřejné podklady uvedené u jednotlivých článků. U doporučení vždy zkontroluj aktuální technické a bezpečnostní listy pro konkrétní produkty. Každou kombinaci otestuj samostatně.
 
 Spusť `node tests/guide.cjs` pro kontrolu struktury, zdrojů a návazností v Rádci a `node tests/calc.cjs` pro kontrolu výpočtů.
+
+## Aktualizace
+
+PawLight hledá novou verzi při spuštění, po návratu připojení a při návratu do aplikace po delší pauze. Ruční kontrola je v **Nastavení → Vyhledat aktualizace**. Pokud máš rozepsaný recept, nejprve ho ulož. Volba **Později** odloží nabídku v otevřeném okně. Po zavření všech oken může prohlížeč připravenou verzi sám aktivovat.
+
+Pro přechod ze starší instalace zavři aplikaci a otevři [aktualizační stránku](https://pawlight.poisedlyre18.chatgpt.site/aktualizace.html) ve stejném prohlížeči a profilu. Nemaž data webu.
+
+Při vydání zvyš číslo mezipaměti v sw.js a verzi v Nastavení. Do seznamu files zahrň všechny nové soubory potřebné offline. Aktualizační stránku ponech mimo mezipaměť. Test `python tests/updates.py` vyžaduje Chromium, Python s Playwright a historii obsahující verzi 2.0.

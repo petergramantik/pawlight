@@ -2398,6 +2398,9 @@ $("#settings").onclick = () =>
       "secondary wide",
     ) +
       btn("Data a zálohování", backups, "secondary wide") +
+      h2("PawLight 2.2") +
+      btn("Vyhledat aktualizace", () => updates.check(true), "secondary wide") +
+      '<p id="updateStatus" role="status"></p>' +
       h2("Instalace na iPhone") +
       "<p>V Safari vyber Sdílet → Přidat na plochu. Zapni otevření jako webové aplikace a poprvé ji spusť s připojením. Data ze Safari případně přenes zálohou.</p>" +
       hint(
@@ -2405,10 +2408,7 @@ $("#settings").onclick = () =>
           ? "Offline režim aktivní"
           : "Offline režim zatím nepotvrzen",
       ) +
-      hint("PawLight 2.1 · Ilustrace předloh vytvořené pomocí AI."),
+      hint("Ilustrace předloh vytvořené pomocí AI."),
   );
-if ("serviceWorker" in navigator)
-  navigator.serviceWorker
-    .register("./sw.js")
-    .catch(() => toast("Offline režim není dostupný"));
 boot();
+updates.start();
