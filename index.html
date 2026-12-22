@@ -1,153 +1,38 @@
-<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon180.png?v=2">
-<link rel="icon" href="icon192.png?v=2">
-<meta name="theme-color" content="#faf7f1">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PawLight">
-<title>PawLight · Výroba svíček</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#faf7f1;color:#283e35;font:16px/1.5 system-ui}header{border-bottom:1px solid #deddd3}nav,main{max-width:1080px;margin:auto;padding:0 5%}nav{display:flex;align-items:center;height:112px;gap:22px}strong{font:italic bold 36px Georgia;margin-right:auto;display:flex;align-items:center;gap:8px}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:10px 0;font-weight:550;font-size:15px}nav button.active{border-bottom:2px solid #b3653f;color:#a55430}h1,h2{font:normal clamp(36px,5vw,54px) Georgia;letter-spacing:-.04em;margin:44px 0 26px}h2{font-size:29px;margin:0 0 24px}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;margin-bottom:50px}article,aside,dialog{background:#fffefa;padding:32px;border:1px solid #e6e1d8;border-radius:22px}aside{background:#24483e;color:#fff9ed;display:flex;flex-direction:column}label{display:block;font-weight:550;font-size:15px;margin-top:22px}section{display:flex;align-items:center;gap:12px;border:1px solid #dcdad0;padding:0 16px;border-radius:12px;margin-top:8px;background:white;height:54px}section:focus-within{outline:2px solid #b97749}input,textarea{width:100%;min-width:0;background:none;border:none;font-size:18px}section input{outline:none}input::-webkit-inner-spin-button{appearance:none}input[type=number]{appearance:textfield}section button{font-size:24px;padding:4px 10px}#count{text-align:center}small{display:block;color:#656b63;margin:9px 0;font-weight:400}input[type=range]{accent-color:#b56740;margin:16px 0 0}.primary{background:#f4ca98;border-radius:12px;padding:15px;width:100%;color:#273b30;margin-top:22px}.primary:hover{background:#ffdbaf}aside svg{width:100%;height:155px;margin:auto}p{display:flex;justify-content:space-between;align-items:center;margin:0;padding:10px 0;gap:8px}b{font:normal 28px Georgia}p:last-of-type{border-top:1px solid #ffffff45;margin-top:8px;padding-top:18px;color:#ffdaa8}dialog{width:min(420px,94%);color:inherit}dialog::backdrop{background:#162b2377}textarea{border:1px solid #ddd;border-radius:10px;margin-top:8px;padding:10px}#list article{margin:14px 0;overflow-wrap:anywhere}#list button{margin-right:20px;color:#99512c}#list div{white-space:pre-wrap}main{padding-bottom:36px}
-@media(max-width:740px){.grid{grid-template-columns:1fr;gap:14px}article,aside{padding:22px}nav{gap:14px;height:68px}nav button{font-size:13px}strong{font-size:28px;gap:3px}h1{margin:26px 0 18px}aside svg{height:110px}}
-
-body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%}
-strong{font:normal 37px Georgia,serif;letter-spacing:-1px;gap:2px}
-button,summary{touch-action:manipulation;min-height:44px;cursor:pointer}
-section button{width:48px;flex-shrink:0}
-section:has(#count){padding:0 4px}
-aside,article{box-shadow:0 5px 16px #2c382607}
-aside{background:#21483e}
-b,input{font-variant-numeric:tabular-nums}
-input[type=range]{height:32px;margin:6px 0;display:block}
-footer{border-top:1px solid #deddd3;padding:16px 0;color:#52665e;font-size:14px}
-summary{padding:12px 0}
-#list{margin:24px 0}
-#backup button{margin-right:20px;text-decoration:underline;text-underline-offset:4px}
-@media(display-mode:standalone){footer details{display:none}}
-@media(max-width:740px){
- nav{height:98px;gap:12px}nav button{font-size:14px}strong{font-size:30px}strong img{width:98px;height:98px}
- h1{font-size:34px;margin:18px 0}article h2{display:none}#list h2{display:block}
- article,aside{padding:18px 20px;border-radius:18px}
- article label{font-size:14px;margin-top:12px}article label:first-child,article h2+label{margin-top:0}
- section{height:46px;margin-top:5px}
- article small{font-size:12px;margin:0}
- aside{position:relative}aside svg{position:absolute;width:66px;height:56px;top:7px;right:17px;stroke-width:.7}
- aside h2{font-size:24px;margin:0 62px 18px 0}p{padding:4px 0}b{font-size:24px}
- p:last-of-type{padding-top:10px}.primary{margin-top:12px;padding:13px}
- .grid{margin-bottom:20px}
-}
-@media(max-width:365px){nav{gap:7px}strong img{width:88px}nav button{font-size:12px}strong{font-size:26px}h1{font-size:30px}}
-</style>
-<header><nav><strong><img width="112" height="112" src="brand/pawlight.svg" alt="PawLight"></strong><button id="calc" class="active">Kalkulačka</button><button id="book">Moje recepty</button></nav></header>
-<main><div id="home"><h1>Kalkulačka svíček</h1>
-<form class="grid" id="batch"><article><h2>Parametry dávky</h2>
-<label for="count">Počet svíček</label><section><button type="button" id="minus" aria-label="Ubrat">−</button><input id="count" inputmode="numeric" type="number" min="1" value="4" required><button type="button" id="plus" aria-label="Přidat">+</button></section>
-<label for="mass">Hmotnost náplně jedné svíčky</label><section><input id="mass" inputmode="decimal" type="number" step="any" min="0.1" required value="180">g</section>
-<label for="rate">Podíl vůně z hmotnosti vosku</label><section><input id="rate" inputmode="decimal" type="number" step="0.1" min="0" max="20" required value="8">%</section>
-<input type="range" aria-label="Podíl vůně" id="slider" min="0" max="20" step=".1" value="8">
-<small>Dodrž doporučený limit výrobce vosku i vůně.</small></article>
-<aside aria-live="polite"><h2>Na celou dávku</h2>
-<svg aria-hidden="true" viewBox="4 13 112 96" stroke-width=".34" stroke-linejoin="round"><path fill="#fff6df" stroke="#fff6df" d="M54 31C38 4 3 22 11 51C17 75 55 91 60 104Q60 102 59 101C46 86 18 76 10 52C1 21 39 3 54 31"/><g transform="translate(120) scale(-1 1)"><path fill="#fff6df" stroke="#fff6df" d="M54 31C38 4 3 22 11 51C17 75 55 91 60 104Q60 102 59 101C46 86 18 76 10 52C1 21 39 3 54 31"/></g><path fill="#fff6df" stroke="#fff6df" d="M20 61C19 45 30 39 36 49C38 53 39 51 44 51C45 51 44 56 41 58C38 60 34 60 32 59C39 60 43 56 43 52C36 53 38 51 34 48C28 42 21 49 20 61Z
-M27 48C25 56 17 61 19 65C22 70 33 63 29 52C35 62 22 72 18 65C16 60 25 55 27 48Z
-M33 59C36 69 26 70 34 79C29 76 30 72 32 68Q34 64 33 59Z
-M31 51Q34 54 36 51Q34 56 31 51M41 52Q43 57 44 51Z
-M21 64Q26 64 28 59Q27 64 21 64"/><path fill="#fff6df" stroke="#fff6df" d="M94 69C91 62 100 58 99 44Q98 43 91 49Q88 48 86 49Q83 45 82 45Q81 45 82 53L76 56Q78 63 87 62Q78 61 77 56.5Q83 54 83 52L82.6 46.5L86 50Q89 49 91 50Q95 46 98 45C97 56 90 63 94 69Z
-M86 62C84 67 92 70 87 78C94 71 86 68 86 62Z
-M84 55Q87 58 90 53Q88 60 84 55M78 56L76 56L77 58Z
-M83 58Q76 58 73 60Q76 58.5 83 58.4M83 59Q75 60 74 63Q76 61 83 59.4M93 51Q95 49 96 48Q96 51 94 54L95 49Z"/><path fill="#fff6df" stroke="#fff6df" d="M49.5 84Q48.15 72 48.15 53C48.15 49.8 53 53.8 60 53.8C67 53.8 71.85 49.8 71.85 53Q71.85 72 70.5 84Q70.1 69 70.25 53.1Q60 57.5 49.75 53.1Q49.9 69 49.5 84Z
-M49 52Q60 48.8 71 52Q60 50 49 52M60 53Q61 49 59 45Q62.6 48 60 53"/><path fill="#ffc472" stroke="#ffc472" d="M58 48C43 41 64 29 61 18C67 29 46 40 58 48M62 48C77 41 60 34 65 26C62 35 73.5 42 62 48M57 44C56 40 62 37 61 33C61 38 55 40 57 44"/><path fill="#ffc472" stroke="#ffc472" d="M49 40Q46 40 46 36Q46 40 43 40Q46 40 46 44Q46 40 49 40M39 39a.7 .7 0 1 0 .1 0"/><g transform="translate(120) scale(-1 1)"><path fill="#ffc472" stroke="#ffc472" d="M49 40Q46 40 46 36Q46 40 43 40Q46 40 46 44Q46 40 49 40M39 39a.7 .7 0 1 0 .1 0"/></g><path fill="#fff6df" stroke="#fff6df" d="M42 83C50 75 67 87 78 79C71 88 49 76 42 83M53 86Q60 84 67 86Q60 85 53 86"/></svg>
-<p>Vosk <b id="wax"></b></p><p>Vonný olej <b id="oil"></b></p><p>Celkem <b id="total"></b></p><button class="primary">＋　Uložit recept</button></aside></form></div>
-<div hidden id="library"><h1>Moje recepty</h1><small>Recepty zůstávají v tomto zařízení. Před smazáním dat nebo změnou telefonu si ulož zálohu.</small>
-<div id="backup"><button id="export">Uložit zálohu</button><button id="restore">Načíst zálohu</button>
-<input hidden id="file" type="file" accept=".json,application/json"></div><div id="list"></div></div>
-<dialog id="modal"><form id="save"><h2>Uložit recept</h2><label for="titleField">Název receptu</label><section><input id="titleField" required pattern=".*\S.*" placeholder="Např. Levandulový večer" maxlength="80"></section><label>Poznámky<textarea id="notes" placeholder="Druh vosku, vůně, knot…"></textarea></label><button class="primary">Uložit do receptů</button><button type="button" id="cancel">Zrušit</button></form></dialog><footer><details><summary>Jak přidat aplikaci na iPhone</summary>
-V Safari otevři nabídku Sdílet → Přidat na plochu. Pokud se zobrazí volba Otevřít jako webovou aplikaci, zapni ji. Klepni na Přidat a poprvé spusť aplikaci s připojením k internetu. Safari může mít vlastní úložiště. Stávající recepty přenes pomocí zálohy.</details>
-<div id="status"></div></footer></main>
-<script>
-const $=id=>document.getElementById(id)
-const fields=['count','mass','rate'].map($)
-const values=()=>fields.map(el=>el.valueAsNumber)
-const format=n=>n.toLocaleString('cs-CZ',{maximumFractionDigits:2})
-function update(){
- const [count,mass,rate]=values(), total=count*mass,wax=total/(1+rate/100)
- $('slider').value=rate
- ;[wax,total-wax,total].forEach((n,i)=>$(['wax','oil','total'][i]).textContent=$('batch').checkValidity()&&Number.isFinite(n)?format(n)+' g':'—')
-}
-$('batch').oninput=update
-$('slider').oninput=e=>$('rate').value=e.target.value
-$('minus').onclick=()=>{$('count').stepDown();update()}
-$('plus').onclick=()=>{$('count').stepUp();update()}
-update()
-let recipes=[]
-try{recipes=JSON.parse(localStorage.getItem('svit')||'[]')}catch{}
-function persist(next){
- try{localStorage.setItem('svit',JSON.stringify(next));recipes=next;return true}
- catch{alert('Uložení se nezdařilo. Zkontroluj úložiště prohlížeče.');return false}
-}
-function show(book){
- $('home').hidden=book;$('library').hidden=!book
- $('calc').classList.toggle('active',!book);$('book').classList.toggle('active',book)
- window.scrollTo(0,0)
-}
-$('calc').onclick=()=>show(false)
-$('book').onclick=()=>{
- show(true)
- $('list').textContent=recipes.length?'':'Zatím tu žádný recept není. První si můžeš uložit z kalkulačky.'
- recipes.forEach((r,i)=>{
- const card=document.createElement('article')
- function add(tag,text){const el=document.createElement(tag);el.textContent=text;card.append(el);return el}
- add('h2',r.title)
- const [count,mass,rate]=r.data
- add('div',count+' × '+format(mass)+' g · '+format(rate)+' % vůně')
- add('div',r.notes)
- add('button','Otevřít v kalkulačce').onclick=()=>{
- fields.forEach((f,j)=>f.value=r.data[j]);$('titleField').value=r.title;$('notes').value=r.notes;update();show(false)}
- add('button','Smazat').onclick=()=>{if(confirm('Smazat recept „'+r.title+'“?')&&persist(recipes.filter((_,j)=>i!==j)))$('book').click()}
- $('list').append(card)
- })
-}
-$('batch').onsubmit=e=>{e.preventDefault();$('modal').showModal()}
-$('cancel').onclick=()=>$('modal').close()
-$('save').onsubmit=e=>{
- e.preventDefault()
- if(persist([{title:$('titleField').value.trim(),notes:$('notes').value,data:values()},...recipes])){
- $('modal').close();$('save').reset();$('book').click()}
-}
-$('export').onclick=()=>{
- if(!recipes.length)return alert('Nejdřív ulož alespoň jeden recept.')
- const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify(recipes)],{type:'application/json'}))
- a.download='PawLight-'+new Date().toISOString().slice(0,10)+'.json'
- document.body.append(a)
- a.click()
- a.remove()
- setTimeout(()=>URL.revokeObjectURL(a.href),60000)
-}
-$('restore').onclick=()=>$('file').click()
-$('file').onchange=async e=>{
- const file=e.target.files[0]
- if(!file)return
- e.target.value=''
- try{
-  const rows=JSON.parse(await file.text())
-  if(!Array.isArray(rows))throw Error()
-  const next=recipes.slice()
-  const known=new Set(next.map(r=>JSON.stringify(r)))
-  for(const {title,notes,data} of rows){
-   if(typeof title!=='string'||!title.trim()||typeof notes!=='string'||!Array.isArray(data)||data.length!==3||!data.every(Number.isFinite))throw Error()
-   const [count,mass,rate]=data
-   if(!Number.isSafeInteger(count)||count<1||mass<0.1||!Number.isFinite(count*mass)||rate<0||rate>20||!Number.isInteger(rate*10))throw Error()
-   const item={title,notes,data},key=JSON.stringify(item)
-   if(!known.has(key)){next.push(item);known.add(key)}
-  }
-  const added=next.length-recipes.length
-  if(persist(next)){$('book').click();alert('Počet přidaných receptů: '+added)}
- }catch{alert('Soubor není platná záloha receptů PawLight.')}
-}
-$('status').textContent='Pro offline režim je potřeba zabezpečená adresa HTTPS.'
-if('serviceWorker' in navigator && location.protocol!=='file:'){
- $('status').textContent='Připravuji offline režim…'
- navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
- .then(()=>{$('status').textContent='Připraveno k použití offline'})
- .catch(()=>{$('status').textContent='Offline režim se nepodařilo připravit.'})
-}
-</script></html>
+<!doctype html>
+<html lang="cs">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon180.png?v=2" />
+  <link rel="icon" href="icon192.png?v=2" />
+  <meta name="theme-color" content="#faf7f1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="PawLight" />
+  <title>PawLight · Výroba svíček</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <a href="#home"><img src="brand/pawlight.svg" alt="PawLight" /></a>
+      <div>
+        <button id="backup">Zálohy</button
+        ><button id="settings" aria-label="Nastavení">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 6H21M3 12H21M3 18H21" />
+            <g fill="var(--bg)">
+              <circle cx="8" cy="6" r="2.5" />
+              <circle cx="16" cy="12" r="2.5" />
+              <circle cx="9" cy="18" r="2.5" />
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="app">Načítám dílnu…</main>
+    <nav></nav>
+    <dialog id="modal"></dialog>
+    <div role="status" id="toast" hidden></div>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

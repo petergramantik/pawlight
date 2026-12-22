@@ -1,15 +1,37 @@
-# PawLight
+# PawLight 2.0
 
-Česká kalkulačka pro domácí výrobu svíček. Počítá množství vosku a vonného oleje podle hmotnosti hotové náplně. Procento vůně se vztahuje k hmotnosti vosku.
+[Otevřít dílnu](https://pawlight.poisedlyre18.chatgpt.site)
 
-## Spuštění
+Česká aplikace pro plánování domácích svíček. Funguje jako statický web bez účtu a bez serverové databáze.
 
-V kořenové složce spusť `python3 -m http.server 8080` a otevři http://localhost:8080. Pro instalaci na iPhonu otevři web nasazený přes HTTPS v Safari a zvol **Sdílet → Přidat na plochu**.
+## Jak začít
 
-Recepty se ukládají jen v místním úložišti aplikace. Před změnou zařízení, prohlížeče nebo adresy webu si v části **Moje recepty** ulož zálohu.
+1. Na iPhonu otevři odkaz v Safari, vyber **Sdílet → Přidat na plochu** a poprvé spusť aplikaci online. Offline režim zkontroluj v nastavení. Pro načtení aktualizace zavři všechny otevřené instance a otevři aplikaci znovu.
+2. V **Skladu** přidej vlastní materiály s přesným názvem, dokumentací a cenami. Sypké a tekuté materiály se evidují v g s cenou v Kč/kg. Kusové položky mají cenu v Kč/ks. Formy se nespotřebovávají.
+3. V **Receptech** otevři předlohu, zvol **Vytvořit vlastní** a zkontroluj složení, rozměry, dobu zrání a postup. Nový recept lze vytvořit i přes **Vytvořit**.
+4. Výroba ukládá kopii receptu. Před potvrzením spotřeby uprav skutečné navážky. V **Dílně** najdeš časovače, záznamy, cykly hoření a kalendář.
+5. Přes **Zálohy** pravidelně exportuj celou dílnu do Souborů. Obnova celé dílny nahrazuje místní data. Import sdíleného receptu nebo staré zálohy recepty přidá. U shodných názvů materiálů zkontroluj místní parametry. Importuj pouze důvěryhodné soubory.
 
-## Grafika
+## Data
 
-V záhlaví je [rukopisná varianta A](brand/pawlight.svg). Ikona používá samostatný [symbol A2](brand/logo.svg). Složka `design` obsahuje návrhy s názvem značky pro etikety.
+Recepty, fotky a deník jsou v IndexedDB v konkrétním prohlížeči a na konkrétní doméně. Při prvním spuštění se načtou dřívější místní recepty ze záznamu svit. Safari a ikona na ploše mohou mít oddělené úložiště. Smazáním dat, odinstalací nebo uvolněním úložiště lze přijít o nezálohované záznamy. Neupravuj data ve více kartách současně.
 
-![Návrhy loga PawLight](design/PawLight.png)
+## Výpočty a omezení
+
+Každá část má hotovou hmotnost na jeden kus. Po odečtení přísad se základ vypočítá vydělením zbytku hodnotou 1 + podíl vůně / 100. Rezerva se týká jen směsi. Připravené kusové ozdoby přidej zvlášť, pokud již nejsou započtené ve vrstvách. Výpočty se zaokrouhlují pro zobrazení.
+
+Kapacita vosku se zadává vůči hmotnosti báze. IFRA 12 a limit výrobce vůně se zadávají vůči hotové směsi. Kontroly hodnotí jednotlivé části a nenahrazují vyhodnocení celého výrobku a součtu omezených látek. Ověř kompatibilitu i limity směsí samostatně. Aplikace necertifikuje bezpečnost. Všechny předlohy jsou neotestované náměty, ilustrační fotografie vznikly pomocí AI. Dekorativní předlohy nejsou určeny k zapálení. Etikety jsou pro domácí použití. Při práci i hoření zajisti nepřetržitý dohled. Časovače nejsou spolehlivým alarmem na pozadí.
+
+## Podklady
+
+- [CandleScience – Golden Brands 464](https://www.candlescience.com/wax/golden-brands-464-soy-wax/)
+- [Penreco – Versagel C](https://penreco.com/wp-content/uploads/2020/04/versagel_c.pdf)
+- [IFRA](https://ifrafragrance.org/safe-use/standards-documentation)
+- [Knoty](https://www.candlescience.com/learning/wick-guide/) a [test hoření](https://www.candlescience.com/learning/how-to-conduct-a-burn-test/)
+- [National Candle Association – rizikové dekorace](https://candles.org/ncas-report-on-botanical-candles/)
+
+## Vývoj
+
+Spusť `python3 -m http.server 8080` v kořeni projektu a otevři http://localhost:8080. Produkční nasazení vyžaduje HTTPS. Výpočty otestuješ pomocí `node tests/calc.cjs`. Při změnách statických souborů zvyš verzi cache v sw.js. Nasazení Sites probíhá odděleně od GitHubu.
+
+V záhlaví je [rukopisná varianta A](brand/pawlight.svg). Ikona používá samostatný [symbol A2](brand/logo.svg). [Světlá varianta](brand/light.svg) je určená pro zelený panel.
